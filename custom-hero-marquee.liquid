@@ -1,0 +1,88 @@
+{{ 'custom-hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'custom-marquee.js' | asset_url }}" defer></script>
+
+<div class="hero-wrapper">
+
+  <!-- LEFT IMAGE -->
+  <div class="hero-left">
+    <img 
+      src="{{ section.settings.image | image_url: width: 600 }}" 
+      alt="hero image"
+    >
+  </div>
+
+  <!-- RIGHT CONTENT -->
+  <div class="hero-right">
+
+    <h2>{{ section.settings.heading }}</h2>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>{{ section.settings.marquee_text }}</span>
+        <span>{{ section.settings.marquee_text }}</span>
+      </div>
+    </div>
+
+    <p>{{ section.settings.paragraph }}</p>
+
+    <!-- BUTTONS -->
+    <div class="hero-buttons">
+
+      <a href="{{ section.settings.shop_link }}" class="btn primary">
+        Shop Now
+      </a>
+
+      <form method="post" action="/cart/add">
+        <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+        <button type="submit" class="btn">Add</button>
+      </form>
+
+      <button class="btn secondary">Subscribe</button>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% schema %}
+{
+  "name": "Custom Hero Marquee",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your Heading"
+    },
+    {
+      "type": "text",
+      "id": "marquee_text",
+      "label": "Marquee Text",
+      "default": "🔥 Free Shipping | COD Available | Sale Live 🔥"
+    },
+    {
+      "type": "textarea",
+      "id": "paragraph",
+      "label": "Paragraph",
+      "default": "Write something about your product here."
+    },
+    {
+      "type": "url",
+      "id": "shop_link",
+      "label": "Shop Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Custom Hero Marquee"
+    }
+  ]
+}
+{% endschema %}
